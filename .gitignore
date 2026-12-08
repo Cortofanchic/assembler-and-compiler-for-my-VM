@@ -3,3 +3,4 @@ dump
 .idea
 src/vm_intepr/__pycache__
 src/vm_asm/__pycache__
+src/__pycache__
