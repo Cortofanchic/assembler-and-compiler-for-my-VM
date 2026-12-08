@@ -1,3 +1,5 @@
 build
 dump
 .idea
+src/vm_intepr/__pycache__
+src/vm_asm/__pycache__
