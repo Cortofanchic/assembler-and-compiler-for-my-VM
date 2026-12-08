@@ -46,7 +46,8 @@ def decode_binary(binary: bytes) -> List[Command]:
     """Декодирует байтовый поток в список команд IR."""
     if len(binary) % WORD_SIZE != 0:
         raise DecodeError(
-            f"Binary size ({len(binary)} bytes) is not a multiple of {WORD_SIZE}"
+            f"Binary size ({len(binary)} bytes) "
+            f"is not a multiple of {WORD_SIZE}"
         )
 
     commands: List[Command] = []

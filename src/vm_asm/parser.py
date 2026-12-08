@@ -58,7 +58,8 @@ def _is_label_name(text: str) -> bool:
 
 
 def _cut_labels(line: str, labels: Dict[str, int], byte_addr: int) -> str:
-    """Снимает ведущие метки 'name:' и запоминает их адреса. Возвращает остаток."""
+    """Снимает ведущие метки 'name:' и
+    запоминает их адреса. Возвращает остаток."""
     while True:
         colon = line.find(METACHAR)
         if colon == -1:
@@ -71,7 +72,8 @@ def _cut_labels(line: str, labels: Dict[str, int], byte_addr: int) -> str:
 
 
 def _collect_labels(source: str) -> Tuple[Dict[str, int], List[Tuple[int, str]]]:
-    """Первый проход: собирает метки, возвращает (labels, [(line_no, line)])."""
+    """Первый проход: собирает метки,
+    возвращает (labels, [(line_no, line)])."""
     labels: Dict[str, int] = {}
     clean: List[Tuple[int, str]] = []
     command_index = 0
@@ -99,7 +101,8 @@ def parse(source: str) -> List[Command]:
 def _build_command(
     line_no: int, mnemonic: str, raw_b: Optional[str], labels: Dict[str, int]
 ) -> Command:
-    """Создает объект Command по имени внутренней мнемоники и сырому операнду."""
+    """Создает объект Command по имени внутренней
+    мнемоники и сырому операнду."""
     spec = COMMANDS[mnemonic]
     if not spec.has_b:
         return Command(mnemonic, spec.opcode, None, "", line_no)
@@ -129,7 +132,8 @@ def _parse_line(line_no: int, line: str, labels: Dict[str, int]) -> Command:
 
 
 def _resolve(line_no: int, token: str, labels: Dict[str, int], bits: int) -> int:
-    """Возвращает число по операнду: десятичное, 0x.. или метка (@name)."""
+    """Возвращает число по операнду: десятичное,
+    0x.. или метка (@name)."""
     if token.startswith("@"):
         token = token[1:]
     if token in labels:
@@ -139,7 +143,8 @@ def _resolve(line_no: int, token: str, labels: Dict[str, int], bits: int) -> int
             value = int(token, 0)
         except ValueError:
             raise AsmError(
-                f"Line {line_no}: operand '{token}' is neither a number nor a label"
+                f"Line {line_no}: operand '{token}' "
+                f"is neither a number nor a label"
             )
     if not 0 <= value < (1 << bits):
         raise AsmError(

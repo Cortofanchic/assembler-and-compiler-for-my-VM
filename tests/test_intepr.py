@@ -23,7 +23,8 @@ def run_copy_array_test() -> None:
     print(f"<{name}>")
 
     asm_res = subprocess.run(
-        [sys.executable, str(ASM_SCRIPT), str(SOURCE_FILE), str(bin_file), "--test"],
+        [sys.executable, str(ASM_SCRIPT),
+         str(SOURCE_FILE), str(bin_file), "--test"],
         capture_output=True,
         text=True,
         check=True,
@@ -32,7 +33,8 @@ def run_copy_array_test() -> None:
         print(asm_res.stdout.strip())
 
     subprocess.run(
-        [sys.executable, str(INTERP_SCRIPT), str(bin_file), str(xml_file), "10:23"],
+        [sys.executable, str(INTERP_SCRIPT),
+         str(bin_file), str(xml_file), "10:23"],
         capture_output=True,
         text=True,
         check=True,

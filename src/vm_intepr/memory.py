@@ -12,7 +12,6 @@ from vm_asm.isa import (
 from vm_asm.parser import Command
 from vm_intepr.decoder import decode_binary
 
-# Поле адреса B имеет ширину 18 бит => 2^18 = 262144 ячеек памяти
 DATA_MEMORY_SIZE = 1 << 18
 WORD_MASK_32 = 0xFFFFFFFF
 WORD_BITS = 32
@@ -32,12 +31,14 @@ class VirtualMachine:
         self.pc: int = 0
 
     def load_program(self, binary: bytes) -> None:
-        """Декодирует бинарный файл и загружает инструкции в память команд."""
+        """Декодирует бинарный файл и
+        загружает инструкции в память команд."""
         self.code_memory = decode_binary(binary)
         self.pc = 0
 
     def step(self) -> bool:
-        """Выполняет одну команду. Возвращает False, если программа завершена."""
+        """Выполняет одну команду.
+        Возвращает False, если программа завершена."""
         if self.pc >= len(self.code_memory):
             return False
 
@@ -76,7 +77,8 @@ class VirtualMachine:
             raise VMRuntimeError(f"Memory access out of bounds: {addr}")
 
     def dump_memory_xml(self, start_addr: int, end_addr: int) -> str:
-        """Формирует XML-дамп памяти данных в диапазоне [start_addr, end_addr]."""
+        """Формирует XML-дамп памяти данных
+        в диапазоне [start_addr, end_addr]."""
         out_of_range = (
             start_addr < 0
             or end_addr >= len(self.data_memory)

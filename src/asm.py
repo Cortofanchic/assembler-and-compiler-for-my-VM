@@ -19,7 +19,8 @@ TEST_HEADER_WIDTH = 14
 
 
 def _spec_tests():
-    """Список контрольных тестов из спецификации: (исходник, поля, байты)."""
+    """Список контрольных тестов
+    из спецификации: (исходник, поля, байты)."""
     return [
         ("acc = 827", (6, 827), bytes([0xDE, 0x19, 0x00])),
         ("acc = mem[acc]", (0,), bytes([0x00, 0x00, 0x00])),
@@ -49,7 +50,8 @@ def _check_one(src, fields, expected) -> bool:
 
 
 def run_spec_tests() -> int:
-    """Прогоняет контрольные тесты. Возвращает число провалов."""
+    """Прогоняет контрольные тесты.
+    Возвращает число провалов."""
     failures = 0
     _print_test_header()
     for src, fields, expected in _spec_tests():
@@ -86,7 +88,8 @@ def _format_bytes_spec(binary: bytes) -> str:
 
 
 def _print_test_output(commands, binary: bytes) -> int:
-    """Печатает IR и машинный код в формате спецификации, прогоняет тесты."""
+    """Печатает IR и машинный код в
+    формате спецификации, прогоняет тесты."""
     for idx, cmd in enumerate(commands):
         chunk = binary[idx * WORD_SIZE : (idx + 1) * WORD_SIZE]
         fields = cmd.as_fields()
@@ -99,7 +102,8 @@ def _print_test_output(commands, binary: bytes) -> int:
 
 
 def main(argv=None) -> int:
-    """Точка входа CLI: читает исходник, пишет bin, в --test печатает IR и тесты."""
+    """Точка входа CLI: читает исходник, пишет bin,
+    в --test печатает IR и тесты."""
     parser = argparse.ArgumentParser(
         description="UVM Assembler (Variant 26)"
     )
