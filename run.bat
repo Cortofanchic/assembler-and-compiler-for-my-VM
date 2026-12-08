@@ -5,7 +5,6 @@ cd /d "%~dp0"
 set "PY_CMD="
 if exist ".venv\Scripts\python.exe" set "PY_CMD=.venv\Scripts\python.exe"
 if not defined PY_CMD if exist "..\.venv\Scripts\python.exe" set "PY_CMD=..\.venv\Scripts\python.exe"
-if not defined PY_CMD if exist "C:\Users\maria\AppData\Local\Programs\Python\Python314\python.exe" set "PY_CMD=C:\Users\maria\AppData\Local\Programs\Python\Python314\python.exe"
 if not defined PY_CMD (
     where py >nul 2>nul && set "PY_CMD=py"
 )
